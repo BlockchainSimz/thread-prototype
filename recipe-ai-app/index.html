@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Cuisine AI Recipe Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__badge">AI-inspired recipe generation</div>
+        <h1>World Cuisine Recipe Generator</h1>
+        <p class="hero__text">
+          Enter the ingredients you have, choose a meal style, and let the app
+          identify cuisine patterns from around the world to generate a recipe.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--input">
+          <h2>Create a recipe</h2>
+          <form id="recipe-form" class="recipe-form">
+            <label class="field">
+              <span>Ingredients</span>
+              <textarea
+                id="ingredients"
+                name="ingredients"
+                rows="7"
+                placeholder="Example: chicken, tomato, garlic, onion, rice, coconut milk, spinach"
+              ></textarea>
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Meal type</span>
+                <select id="mealType" name="mealType">
+                  <option value="dinner">Dinner</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="breakfast">Breakfast</option>
+                  <option value="snack">Snack</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Skill level</span>
+                <select id="skillLevel" name="skillLevel">
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" class="generate-button">
+              Generate recipe
+            </button>
+          </form>
+        </section>
+
+        <section class="panel panel--output">
+          <div id="empty-state" class="empty-state">
+            <h2>Your recipe will appear here</h2>
+            <p>
+              The generator will analyze ingredient patterns and match them to
+              cuisine families such as Mediterranean, Indian, Mexican, Japanese,
+              West African, and more.
+            </p>
+          </div>
+
+          <article id="recipe-output" class="recipe-output hidden">
+            <div class="recipe-output__header">
+              <div>
+                <p id="cuisine-tag" class="cuisine-tag"></p>
+                <h2 id="recipe-title"></h2>
+              </div>
+              <div class="score-card">
+                <span class="score-card__label">Pattern match</span>
+                <strong id="match-score"></strong>
+              </div>
+            </div>
+
+            <p id="recipe-description" class="recipe-description"></p>
+
+            <div class="insight-grid">
+              <div class="insight-box">
+                <h3>Detected cuisine pattern</h3>
+                <p id="pattern-explanation"></p>
+              </div>
+              <div class="insight-box">
+                <h3>Estimated cooking time</h3>
+                <p id="cook-time"></p>
+              </div>
+            </div>
+
+            <div class="recipe-columns">
+              <section>
+                <h3>Ingredients</h3>
+                <ul id="ingredient-list"></ul>
+              </section>
+              <section>
+                <h3>Steps</h3>
+                <ol id="step-list"></ol>
+              </section>
+            </div>
+
+            <div class="recipe-columns">
+              <section>
+                <h3>Flavor profile</h3>
+                <ul id="flavor-list"></ul>
+              </section>
+              <section>
+                <h3>Chef tip</h3>
+                <p id="chef-tip" class="chef-tip"></p>
+              </section>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
